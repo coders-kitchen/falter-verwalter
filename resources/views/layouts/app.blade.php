@@ -94,6 +94,11 @@
                                         <span class="sidebar-link-text transition-opacity duration-300" style="opacity: 1;">Verbreitungsgebiete verwalten</span>
                                     </a>
                                 </li>
+                                <li>
+                                    <a href="{{ route('admin.distribution-area-levels.index') }}" @class(['active' => request()->routeIs('admin.distribution-area-levels.*'), 'block py-1 px-3 rounded hover:bg-base-300 transition-colors']) title="Verbreitungsgebiet-Ebenen verwalten">
+                                        <span class="sidebar-link-text transition-opacity duration-300" style="opacity: 1;">Gebiets-Ebenen verwalten</span>
+                                    </a>
+                                </li>
                             {{--
                             <li>
                                 <a href="#" class="block py-1 px-3 rounded hover:bg-base-300 transition-colors">

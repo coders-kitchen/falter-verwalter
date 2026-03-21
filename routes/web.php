@@ -99,6 +99,10 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
         return view('admin.distribution-areas');
     })->name('distribution-areas.index');
 
+    Route::get('distribution-area-levels', function () {
+        return view('admin.distribution-area-levels');
+    })->name('distribution-area-levels.index');
+
     Route::get('changelog', function () {
         return view('admin.changelog');
     })->name('changelog.index');
