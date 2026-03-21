@@ -52,6 +52,10 @@ function createMasterDataFixture(): array
         'family_id' => $plantFamily->id,
         'name' => 'Wiesen-Flockenblume',
         'scientific_name' => 'Centaurea jacea',
+        'bloom_start_month' => 6,
+        'bloom_end_month' => 9,
+        'plant_height_cm_from' => 30,
+        'plant_height_cm_until' => 80,
     ]);
 
     return compact('user', 'species', 'plant', 'lifeForm');

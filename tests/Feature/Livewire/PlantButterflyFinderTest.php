@@ -40,6 +40,10 @@ test('public plant finder filters plants by selected habitats', function () {
         'family_id' => $plantFamily->id,
         'name' => 'Wiesen-Salbei',
         'scientific_name' => 'Salvia pratensis',
+        'bloom_start_month' => 6,
+        'bloom_end_month' => 9,
+        'plant_height_cm_from' => 30,
+        'plant_height_cm_until' => 80,
     ]);
     $dryPlant->habitats()->attach($dryHabitat->id);
 
@@ -49,6 +53,10 @@ test('public plant finder filters plants by selected habitats', function () {
         'family_id' => $plantFamily->id,
         'name' => 'Sumpf-Schafgarbe',
         'scientific_name' => 'Achillea ptarmica',
+        'bloom_start_month' => 6,
+        'bloom_end_month' => 9,
+        'plant_height_cm_from' => 30,
+        'plant_height_cm_until' => 80,
     ]);
     $wetPlant->habitats()->attach($wetHabitat->id);
 
