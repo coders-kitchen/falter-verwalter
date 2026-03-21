@@ -16,8 +16,8 @@ This section defines the repository-specific skill rules for this project.
 A skill is a set of local instructions to follow that is stored in a `SKILL.md` file.
 
 ### Available skills
-- feature-release-closure: Close a finished feature with release hygiene (changelog entry, audience split, checks, and final closure steps). Use when the user says `feature fertig`, `feature abgeschlossen`, or equivalent. (file: /home/peter/Development/falter-verwalter-v2-fresh/skills/feature-release-closure/SKILL.md)
-- datamodel-extract: Extract the current Laravel data model into reusable context files based on migrations and Eloquent models. Use after schema-relevant changes or when current data-model context is needed. (file: /home/peter/Development/falter-verwalter-v2-fresh/skills/datamodel-extract/SKILL.md)
+- feature-release-closure: Close a finished feature with release hygiene (changelog entry, audience split, checks, and final closure steps). Use when the user says `feature fertig`, `feature abgeschlossen`, or equivalent. (file: ./skills/feature-release-closure/SKILL.md)
+- datamodel-extract: Extract the current Laravel data model into reusable context files based on migrations and Eloquent models. Use after schema-relevant changes or when current data-model context is needed. (file: ./skills/datamodel-extract/SKILL.md)
 - skill-creator: Guide for creating effective skills. (file: /home/peter/.codex/skills/.system/skill-creator/SKILL.md)
 - skill-installer: Install Codex skills into $CODEX_HOME/skills from curated or repo sources. (file: /home/peter/.codex/skills/.system/skill-installer/SKILL.md)
 
