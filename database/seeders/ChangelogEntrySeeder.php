@@ -285,6 +285,19 @@ class ChangelogEntrySeeder extends Seeder
                 'is_active' => true,
                 'commit_refs' => [],
             ],
+            [
+                'version' => '2026.03.21.1',
+                'title' => 'Karten-Ebenen lassen sich jetzt separat verwalten',
+                'summary' => 'Die Ebenen fuer Verbreitungsgebiete koennen jetzt direkt im Admin-Bereich angelegt, umbenannt, beschrieben und sortiert werden.',
+                'details_public' => null,
+                'details_admin' => "Admin: Neue Verwaltung fuer Verbreitungsgebiet-Ebenen mit eigener Listenansicht, Bearbeitungsdialog, Nutzungszaehlern sowie Aktionen zum Hoch- und Runtersortieren.
+Quelle: features/feature_distribution_area_layer_hierarchy.md",
+                'audience' => 'admin',
+                'published_at' => '2026-03-21T12:00:00+01:00',
+                'is_active' => true,
+                'commit_refs' => [],
+            ],
+
         ];
 
         foreach ($entries as $entry) {
