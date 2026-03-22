@@ -1,171 +1,182 @@
-# Butterfly Admin Overview Design
+# Butterfly Admin Species Detail Design
 
-Date: 2026-03-21
+Date: 2026-03-22
 Status: Approved in brainstorming, pending written-spec review
 
 ## Goal
 
-Improve the butterfly admin interface so administrators can inspect the current information of a butterfly directly from the list view without opening the edit modal.
+Improve butterfly administration by introducing a dedicated admin species detail page that gives a clear read-only overview of the current species data without forcing users into edit mode.
 
-The first iteration should focus on visibility and quick access to existing actions. Inline editing inside the list is explicitly out of scope for now.
+The first iteration should keep the existing overview table workflow largely intact, preserve the existing modal editing flow, and turn the species breadcrumb level into a real navigable page.
 
 ## Scope
 
 ### In scope
 
-- Enhance the butterfly admin list with a hybrid overview layout
-- Show richer butterfly summary information directly in each row
-- Support expanding a row to reveal a read-only detail panel
-- Provide quick actions from the expanded panel for:
+- Add a dedicated admin species detail page as a real parent page for species-related administration
+- Keep the existing admin species overview table as the main list entry point
+- Make the species breadcrumb element on related subpages navigable by linking it to the new detail page
+- Show read-only species information on the detail page
+- Provide a prominent top action bar for:
   - Edit
   - Plants
   - Distribution Areas
   - Generations
-- Reuse existing edit and related management flows where possible
-- Add Livewire feature coverage for the new overview behavior
+- Reuse the existing edit modal for editing from the detail page
+- Keep plants, distribution areas, and generations as dedicated subpages reached through actions
+- Add feature coverage for the detail page and updated breadcrumb behavior
 
 ### Out of scope
 
-- Full inline editing in the list
+- Inline editing directly on the detail page
+- Reworking the overview table into an inline inspection UI
+- Previewing plants, distribution areas, or generations on the detail page in the first iteration
+- Surfacing obsolete legacy species fields such as:
+  - `pupal_duration_days`
+  - `red_list_status_de`
+  - `red_list_status_eu`
+  - `abundance_trend`
+  - `protection_status`
 - Replacing the existing edit modal
-- Redesigning species administration beyond the butterfly list workflow
-- Tag-specific quick actions outside the existing edit flow
-- Multi-row expansion in the first iteration
+- Broader species-model cleanup beyond ignoring the obsolete fields in this feature
 
 ## Recommended Approach
 
-Use a hybrid species admin list:
+Use a dedicated read-only species detail page as the new canonical middle layer in the admin flow.
 
-- each row shows a strong compact summary for fast scanning
-- one row at a time can expand into a richer read-only detail panel
-- the detail panel offers quick actions into existing workflows
-
-This approach solves the visibility problem without taking on the risk and complexity of turning the list into a full editing surface.
+This keeps the current overview table familiar, matches the breadcrumb structure users already expect, and fits the existing modeling approach where plants, distribution areas, and generations are handled as dedicated species subpages. It also avoids overloading the table with more density or turning the edit modal into a navigation hub.
 
 ## Architecture
 
-### Existing page ownership
+### Page ownership
 
-Keep the current butterfly species admin page as the home for this feature. The page should evolve from a mostly action-oriented list into a two-layer interface:
+Keep the current admin species overview table as the list page. Add a new admin species detail route and page that becomes the canonical parent context for species-related administration.
 
-- a collapsed scan layer for fast overview
-- an expanded inspect-and-act layer for richer context and quick actions
+The resulting hierarchy should be:
 
-The current species manager should remain the orchestration point, but the design should create clearer internal boundaries between:
+- `Dashboard > Arten` for the list page
+- `Dashboard > Arten > [Art]` for the new species detail page
+- `Dashboard > Arten > [Art] > Pflanzen/Verbreitungsgebiete/Generationen` for existing subpages
 
-- summary row rendering
-- expanded detail rendering
-- quick-action triggers
-- existing edit/modal integration
+This means the species breadcrumb on subpages stops being a passive label and becomes a real navigable admin page.
 
-### Design intent
+### Behavioral intent
 
-This is a workflow enhancement, not a new administration subsystem. The design should prioritize faster understanding of current butterfly data while keeping persistence and validation behavior inside already-existing flows.
+The new detail page is read-only in the first iteration. It should improve orientation and inspection, not introduce a second editing paradigm.
+
+Editing continues to use the existing modal flow. Plants, distribution areas, and generations continue to use their existing dedicated managers. The detail page serves as the stable hub between the overview table and those subpages.
 
 ## UI Design
 
-### Collapsed row summary
+### Header and navigation
 
-Each butterfly row should always show:
+The new species detail page should start with:
+
+- breadcrumb navigation
+- the species common name as the main heading
+- the scientific name as supporting text
+- a prominent top action bar
+
+The action bar should provide:
+
+- `Bearbeiten`
+- `Pflanzen`
+- `Verbreitungsgebiete`
+- `Generationen`
+
+`Bearbeiten` should open the existing edit modal. The other actions should continue into the existing dedicated subpages.
+
+### Read-only content
+
+The detail page should present a rich read-only overview focused on current, meaningful species data.
+
+The first iteration should show:
 
 - common name
 - scientific name
 - genus
-- threat status
-- counts for plants, distribution areas, and generations
-- a small tag preview
-
-The collapsed row should stay compact enough for scanning, but informative enough that admins can judge whether they need to expand the row at all.
-
-### Expanded detail panel
-
-Expanding a row should reveal a structured inline panel with richer read-only information.
-
-The first iteration should prioritize overview information such as:
-
-- taxonomy context relevant to the species
-- threat status
+- family
 - tags
-- relationship summaries for plants, distribution areas, and generations
-- any other already-available current species facts that are cheap to surface and useful in review workflows
+- all assigned habitats
+- size category
+- hibernation stage
+- adult phagy level
+- larval phagy level
+- generations per year
+- special features
 
-### Quick actions
+`gender_differences` is considered obsolete for this design and should not be surfaced.
 
-The expanded panel should provide these quick actions:
+### Relationship areas
 
-- Edit
-- Plants
-- Distribution Areas
-- Generations
+Plants, distribution areas, and generations should not be previewed inline on the detail page in the first iteration. They remain action-led areas, reached through the top action bar.
 
-The chosen interaction direction is to open the existing modal or flow directly from the list page when possible, rather than forcing full page navigation away from the overview.
-
-If an existing related workflow cannot be opened cleanly inline with the current architecture, the implementation may fall back to the current navigation behavior, but that fallback should be treated as secondary.
+This keeps the detail page focused and avoids duplicating information already managed more effectively in dedicated subpages.
 
 ## Data Flow and Loading
 
-### Summary data
+### Detail-page data
 
-The butterfly list query should preload the data required for the collapsed state, including:
+The detail route should load the species with the lightweight relations needed for the read-only overview:
 
-- genus information
-- threat status
-- counts for related plants, distribution areas, and generations
-- tags needed for a capped preview
+- genus
+- family
+- tags
+- habitats
 
-This avoids repeated entry into edit mode just to inspect basic current state.
+The page should not load full plants, distribution areas, or generations datasets because those are not shown inline in this iteration.
 
-### Expanded data
+### Overview-table behavior
 
-The expanded panel should load richer species context in a predictable way without introducing obvious N+1 behavior.
+The overview table should remain the main list entry point and keep its current action-oriented workflow. This feature should add the new detail page without requiring a redesign of the table itself.
 
-Implementation may either:
+The species name in the overview table should become the primary link to the new detail page. Existing action buttons for plants, distribution areas, generations, and editing should remain available so the current list workflow is preserved.
 
-- preload everything if the cost is acceptably small, or
-- load the extra detail only when a row expands
+### Breadcrumb updates
 
-The important design constraint is that the list remains responsive and that expansion does not depend on accidental lazy-loading behavior.
-
-### Expansion model
-
-Only one butterfly row should be expanded at a time in the first iteration. This keeps the page visually manageable and reduces UI state complexity.
+The existing species subpages for plants, distribution areas, and generations should update their species breadcrumb item from plain text into a real link to the new species detail route.
 
 ## Error Handling and UX Guardrails
 
-- Zero-count relationships should still render stable badges or placeholders rather than disappearing.
-- Tag previews in the collapsed row should be capped, with overflow indicated cleanly instead of making rows expand unpredictably.
-- The expanded panel should remain read-only in this iteration.
-- If a quick action cannot open inline through the existing architecture, it should gracefully fall back to the existing navigation path rather than introducing an awkward partial flow.
-- The overview layer should not introduce new partial-save or inline-validation states.
+- The page remains read-only except for opening the existing edit modal.
+- Missing optional values such as `genus`, `special_features`, phagy values, or `hibernation_stage` should render stable placeholders rather than blank gaps.
+- Empty tags and habitats should render a clear empty state instead of disappearing.
+- The species breadcrumb item on subpages must be a real link to the new detail route.
+- The design must not depend on obsolete leftover species attributes.
+- Normal Laravel model binding behavior is sufficient if a species no longer exists.
 
 ## Testing Strategy
 
-Add Livewire feature tests that cover:
+Add feature-level coverage for:
 
-- summary row rendering of common name, scientific name, genus, threat status, counts, and tag preview
-- expanded panel rendering of richer read-only information
-- single-row expansion behavior
-- quick actions invoking the intended existing flow or target
-- stable rendering of empty relationships and placeholder states
+- rendering the new admin species detail page
+- rendering the approved read-only fields correctly
+- placeholder behavior for empty optional values
+- empty and filled states for tags and habitats
+- opening the existing edit modal from the detail page
+- action links from the detail page to plants, distribution areas, and generations
+- breadcrumb updates on species subpages so the species label links to the new detail page
 
-Also add regression-style coverage to ensure later refactors do not silently drop the required summary fields or relationship counts.
+Also include a regression-style check that the existing overview-table workflow still reaches the species-related admin actions correctly.
 
 ## Implementation Notes
 
 To stay aligned with the current codebase:
 
-- preserve the existing species admin page as the main entry point
-- reuse existing modal and management flows instead of creating parallel editing mechanisms
-- keep the first iteration read-only at the overview layer
-- avoid unrelated species-manager refactors unless a specific boundary improvement is needed to support the feature cleanly
+- preserve the existing overview table as the entry list
+- add the species detail page as a new middle layer rather than replacing existing pages
+- keep editing in the existing modal
+- keep plants, distribution areas, and generations in their current dedicated managers
+- avoid using obsolete species attributes in new UI decisions
+- keep the first iteration focused on navigation and visibility, not on broader model cleanup
 
 ## Success Criteria
 
 This design is successful when an administrator can:
 
-- scan butterfly rows and understand the current state of a species without opening edit
-- expand one butterfly inline to inspect richer read-only information
-- launch the most common existing species-related workflows directly from that inline context
-- avoid repeatedly entering and leaving the edit modal just to inspect current data
+- open a dedicated species detail page from the admin flow by using the linked species name in the overview table
+- understand the current species data without opening edit mode
+- use the top action bar to jump into the existing plants, distribution areas, and generations workflows
+- navigate back to the species detail page from those subpages via breadcrumbs
 
-while the underlying editing and validation logic continues to live in the existing flows.
+while the overview table, edit modal, and existing subpage managers continue to work within their current responsibilities.
