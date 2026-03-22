@@ -119,7 +119,9 @@ it('renders the admin species detail page with read-only species facts', functio
 });
 
 it('shows stable placeholders on the admin species detail page for missing optional values', function () {
-    // create a species with minimal required data and assert missing genus-like display fields render `—`
+    // create a species with minimal required data
+    // assert `—` is rendered for missing genus, hibernation stage, adult phagy, larval phagy, and special features
+    // assert the page shows a visible empty-state label for tags and habitats rather than blank space
 });
 ```
 
@@ -167,11 +169,18 @@ git commit -m "test: add admin species detail route coverage"
 ```php
 it('shows an empty-state treatment for tags and habitats on the admin species detail page', function () {
     // create a species without tags or habitats
-    // assert the page renders the agreed empty state instead of blank space
+    // assert the page renders explicit empty-state text such as `Keine Tags zugewiesen` and `Keine Lebensraeume zugewiesen`
 });
 
 it('renders an edit trigger and route links from the admin species detail page', function () {
     // assert Bearbeiten button exists and the three action links point at the existing subpages
+});
+
+it('keeps the overview-page edit action working through the shared species modal after extraction', function () {
+    // load the admin species index page
+    // trigger Bearbeiten from the overview page
+    // assert the shared modal opens with the species values prefilled
+    // submit one changed field and assert the species record is updated
 });
 ```
 
@@ -266,7 +275,7 @@ This keeps one canonical edit implementation and gives the detail page a concret
 - [ ] **Step 5: Run the detail-page tests to verify they pass**
 
 Run: `php artisan test tests/Feature/SpeciesDetailPageTest.php -v`
-Expected: PASS.
+Expected: PASS, including the empty-state placeholder checks and the overview-page shared-modal regression.
 
 - [ ] **Step 6: Commit**
 
