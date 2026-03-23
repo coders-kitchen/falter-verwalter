@@ -33,7 +33,11 @@
             <tbody>
                 @forelse($items as $item)
                     <tr class="hover">
-                        <td class="font-semibold">{{ $item->name }}</td>
+                        <td class="font-semibold">
+                            <a href="{{ route('admin.species.show', $item) }}" class="link link-hover">
+                                {{ $item->name }}
+                            </a>
+                        </td>
                         <td>{{ $item->genus->name ?? '—' }}</td>
                         <td>
                             <div class="flex flex-wrap gap-1">

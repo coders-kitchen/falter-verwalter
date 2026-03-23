@@ -297,6 +297,17 @@ Quelle: features/feature_distribution_area_layer_hierarchy.md",
                 'is_active' => true,
                 'commit_refs' => [],
             ],
+            [
+                'version' => '2026.03.23.1',
+                'title' => 'Arten haben jetzt eine eigene Admin-Detailansicht',
+                'summary' => 'Die Artenverwaltung fuehrt jetzt von der Uebersicht in eine eigene Detailseite fuer einzelne Falter.',
+                'details_public' => null,
+                'details_admin' => "Admin: In der Artenliste fuehrt der Artname jetzt auf eine eigene Detailansicht mit Steckbrief, Taxonomie, Tags, Lebensraeumen und Direktlinks zu Generationen, Pflanzen und Verbreitungsgebieten.\nQuelle: docs/superpowers/plans/2026-03-22-butterfly-admin-species-detail.md",
+                'audience' => 'admin',
+                'published_at' => '2026-03-23T06:40:43+01:00',
+                'is_active' => true,
+                'commit_refs' => [],
+            ],
 
         ];
 

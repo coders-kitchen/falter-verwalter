@@ -65,6 +65,10 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
         return view('admin.species');
     })->name('species.index');
 
+    Route::get('species/{species}', function (\App\Models\Species $species) {
+        return view('admin.species-detail', ['species' => $species]);
+    })->name('species.show');
+
     Route::get('tags', function () {
         return view('admin.tags');
     })->name('tags.index');

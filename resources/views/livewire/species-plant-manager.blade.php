@@ -3,7 +3,7 @@
         <ul>
             <li><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
             <li><a href="{{ route('admin.species.index') }}">Arten</a></li>
-            <li>{{ $species->name }}</li>
+            <li><a href="{{ route('admin.species.show', $species) }}">{{ $species->name }}</a></li>
             <li>Pflanzenzuordnung</li>
         </ul>
     </div>
