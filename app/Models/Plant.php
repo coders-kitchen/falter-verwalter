@@ -19,7 +19,6 @@ class Plant extends Model
         'threat_category_id',
         'name',
         'scientific_name',
-        'family_genus',
         'light_number',
         'light_number_state',
         'salt_number',
@@ -45,7 +44,6 @@ class Plant extends Model
         'location',
         'is_native',
         'is_invasive',
-        'threat_status',
         'heavy_metal_resistance',
         'persistence_organs',
     ];

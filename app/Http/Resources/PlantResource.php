@@ -13,7 +13,6 @@ class PlantResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'scientific_name' => $this->scientific_name,
-            'family_genus' => $this->family_genus,
             'genus' => $this->whenLoaded('genus', function () {
                 if (!$this->genus) {
                     return null;
@@ -54,7 +53,6 @@ class PlantResource extends JsonResource
             'location' => $this->location,
             'is_native' => $this->is_native,
             'is_invasive' => $this->is_invasive,
-            'threat_status' => $this->threat_status,
             'heavy_metal_resistance' => $this->heavy_metal_resistance,
             'persistence_organs' => $this->persistence_organs,
             'habitats' => $this->whenLoaded('habitats', HabitatResource::collection($this->habitats)),

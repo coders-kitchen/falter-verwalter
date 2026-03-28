@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Generation extends Model
 {
@@ -19,9 +18,6 @@ class Generation extends Model
         'larva_end_month',
         'flight_start_month',
         'flight_end_month',
-        'host_plants',
-        'nectar_plants',
-        'larval_host_plants',
         'description',
     ];
 
@@ -31,9 +27,6 @@ class Generation extends Model
         'larva_end_month' => 'integer',
         'flight_start_month' => 'integer',
         'flight_end_month' => 'integer',
-        'host_plants' => 'array',
-        'nectar_plants' => 'array',
-        'larval_host_plants' => 'array',
     ];
 
     protected static function booted(): void
@@ -104,23 +97,6 @@ class Generation extends Model
 
         $count = static::where('species_id', $speciesId)->count();
         Species::whereKey($speciesId)->update(['generations_per_year' => $count]);
-    }
-
-    /**
-     * Get all plants used by this generation (both nectar and larval host plants)
-     */
-    public function plants()
-    {
-        $plantIds = array_unique(array_merge(
-            $this->nectar_plants ?? [],
-            $this->larval_host_plants ?? []
-        ));
-
-        if (empty($plantIds)) {
-            return collect([]);
-        }
-
-        return Plant::whereIn('id', $plantIds)->get();
     }
 
     /**

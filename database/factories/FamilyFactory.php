@@ -20,9 +20,6 @@ class FamilyFactory extends Factory
         return [
             'user_id' => User::factory(),
             'name' => fake()->words(2, true),
-            'subfamily' => fake()->optional()->word(),
-            'genus' => fake()->optional()->word(),
-            'tribe' => fake()->optional()->word(),
             'type' => fake()->randomElement(['butterfly', 'plant']),
             'description' => fake()->optional()->sentence(),
         ];

@@ -19,18 +19,11 @@ class Species extends Model
         'name',
         'scientific_name',
         'size_category',
-        'color_description',
         'special_features',
-        'gender_differences',
         'generations_per_year',
         'hibernation_stage',
         'adult_phagy_level',
         'larval_phagy_level',
-        'pupal_duration_days',
-        'red_list_status_de',
-        'red_list_status_eu',
-        'abundance_trend',
-        'protection_status',
     ];
 
     public function family(): BelongsTo

@@ -1,5 +1,5 @@
 {
-    "generated_at": "2026-03-18T21:15:50+00:00",
+    "generated_at": "2026-03-28T06:55:55+00:00",
     "source": {
         "models_dir": "app/Models",
         "migrations_dir": "database/migrations"
@@ -168,6 +168,7 @@
                     "columns": [
                         "version"
                     ],
+                    "name": null,
                     "signature": "unique:version"
                 }
             ],
@@ -243,6 +244,7 @@
                     "columns": [
                         "code"
                     ],
+                    "name": null,
                     "signature": "unique:code"
                 },
                 {
@@ -251,6 +253,7 @@
                         "map_role",
                         "sort_order"
                     ],
+                    "name": null,
                     "signature": "index:map_role,sort_order"
                 }
             ],
@@ -332,6 +335,7 @@
                     "columns": [
                         "name"
                     ],
+                    "name": null,
                     "signature": "unique:name"
                 },
                 {
@@ -339,6 +343,7 @@
                     "columns": [
                         "name"
                     ],
+                    "name": null,
                     "signature": "index:name"
                 },
                 {
@@ -346,6 +351,7 @@
                     "columns": [
                         "user_id"
                     ],
+                    "name": null,
                     "signature": "index:user_id"
                 },
                 {
@@ -353,6 +359,7 @@
                     "columns": [
                         "code"
                     ],
+                    "name": null,
                     "signature": "index:code"
                 },
                 {
@@ -360,6 +367,7 @@
                     "columns": [
                         "code"
                     ],
+                    "name": null,
                     "signature": "unique:code"
                 },
                 {
@@ -367,6 +375,7 @@
                     "columns": [
                         "geojson_path"
                     ],
+                    "name": null,
                     "signature": "index:geojson_path"
                 },
                 {
@@ -375,6 +384,7 @@
                         "distribution_area_level_id",
                         "name"
                     ],
+                    "name": null,
                     "signature": "index:distribution_area_level_id,name"
                 }
             ],
@@ -404,13 +414,6 @@
                     "default": null,
                     "references": null
                 },
-                "genus": {
-                    "name": "genus",
-                    "type": "string(100)",
-                    "nullable": true,
-                    "default": null,
-                    "references": null
-                },
                 "id": {
                     "name": "id",
                     "type": "bigint",
@@ -422,20 +425,6 @@
                     "name": "name",
                     "type": "string(100)",
                     "nullable": false,
-                    "default": null,
-                    "references": null
-                },
-                "subfamily": {
-                    "name": "subfamily",
-                    "type": "string(100)",
-                    "nullable": true,
-                    "default": null,
-                    "references": null
-                },
-                "tribe": {
-                    "name": "tribe",
-                    "type": "string(100)",
-                    "nullable": true,
                     "default": null,
                     "references": null
                 },
@@ -467,6 +456,7 @@
                     "columns": [
                         "name"
                     ],
+                    "name": null,
                     "signature": "index:name"
                 },
                 {
@@ -474,6 +464,7 @@
                     "columns": [
                         "user_id"
                     ],
+                    "name": null,
                     "signature": "index:user_id"
                 },
                 {
@@ -481,6 +472,7 @@
                     "columns": [
                         "type"
                     ],
+                    "name": null,
                     "signature": "index:type"
                 },
                 {
@@ -492,12 +484,23 @@
                         "tribe",
                         "type"
                     ],
+                    "name": "families_hierarchical_unique",
                     "signature": "unique:name,subfamily,genus,tribe,type"
+                },
+                {
+                    "type": "unique",
+                    "columns": [
+                        "name",
+                        "type"
+                    ],
+                    "name": "families_name_type_unique",
+                    "signature": "unique:name,type"
                 }
             ],
             "model": "Family",
             "sources": [
-                "2025_11_02_000004_create_families_table.php"
+                "2025_11_02_000004_create_families_table.php",
+                "2026_03_28_120000_drop_unused_data_model_attributes.php"
             ]
         },
         {
@@ -554,6 +557,7 @@
                         "tribe_id",
                         "name"
                     ],
+                    "name": null,
                     "signature": "unique:subfamily_id,tribe_id,name"
                 },
                 {
@@ -561,6 +565,7 @@
                     "columns": [
                         "name"
                     ],
+                    "name": null,
                     "signature": "index:name"
                 }
             ],
@@ -607,13 +612,6 @@
                     "default": null,
                     "references": null
                 },
-                "host_plants": {
-                    "name": "host_plants",
-                    "type": "json",
-                    "nullable": true,
-                    "default": null,
-                    "references": null
-                },
                 "id": {
                     "name": "id",
                     "type": "bigint",
@@ -632,20 +630,6 @@
                     "name": "larva_start_month",
                     "type": "integer",
                     "nullable": false,
-                    "default": null,
-                    "references": null
-                },
-                "larval_host_plants": {
-                    "name": "larval_host_plants",
-                    "type": "json",
-                    "nullable": true,
-                    "default": null,
-                    "references": null
-                },
-                "nectar_plants": {
-                    "name": "nectar_plants",
-                    "type": "json",
-                    "nullable": true,
                     "default": null,
                     "references": null
                 },
@@ -678,6 +662,7 @@
                         "species_id",
                         "generation_number"
                     ],
+                    "name": null,
                     "signature": "index:species_id,generation_number"
                 },
                 {
@@ -685,6 +670,7 @@
                     "columns": [
                         "user_id"
                     ],
+                    "name": null,
                     "signature": "index:user_id"
                 },
                 {
@@ -693,13 +679,15 @@
                         "species_id",
                         "generation_number"
                     ],
+                    "name": null,
                     "signature": "unique:species_id,generation_number"
                 }
             ],
             "model": "Generation",
             "sources": [
                 "2025_11_02_135000_create_generations_table.php",
-                "2025_11_02_135100_update_generations_separate_plant_types.php"
+                "2025_11_02_135100_update_generations_separate_plant_types.php",
+                "2026_03_28_120000_drop_unused_data_model_attributes.php"
             ]
         },
         {
@@ -769,6 +757,7 @@
                         "parent_id",
                         "level"
                     ],
+                    "name": null,
                     "signature": "index:parent_id,level"
                 },
                 {
@@ -776,6 +765,7 @@
                     "columns": [
                         "user_id"
                     ],
+                    "name": null,
                     "signature": "index:user_id"
                 },
                 {
@@ -785,6 +775,7 @@
                         "name",
                         "parent_id"
                     ],
+                    "name": null,
                     "signature": "unique:user_id,name,parent_id"
                 }
             ],
@@ -852,6 +843,7 @@
                     "columns": [
                         "name"
                     ],
+                    "name": null,
                     "signature": "unique:name"
                 },
                 {
@@ -859,6 +851,7 @@
                     "columns": [
                         "name"
                     ],
+                    "name": null,
                     "signature": "index:name"
                 },
                 {
@@ -866,6 +859,7 @@
                     "columns": [
                         "user_id"
                     ],
+                    "name": null,
                     "signature": "index:user_id"
                 }
             ],
@@ -920,6 +914,7 @@
                         "plant_id",
                         "habitat_id"
                     ],
+                    "name": null,
                     "signature": "unique:plant_id,habitat_id"
                 }
             ],
@@ -969,13 +964,6 @@
                 "created_at": {
                     "name": "created_at",
                     "type": "timestamp",
-                    "nullable": true,
-                    "default": null,
-                    "references": null
-                },
-                "family_genus": {
-                    "name": "family_genus",
-                    "type": "string",
                     "nullable": true,
                     "default": null,
                     "references": null
@@ -1183,13 +1171,6 @@
                     "default": null,
                     "references": "threat_categories.id"
                 },
-                "threat_status": {
-                    "name": "threat_status",
-                    "type": "string",
-                    "nullable": true,
-                    "default": null,
-                    "references": null
-                },
                 "updated_at": {
                     "name": "updated_at",
                     "type": "timestamp",
@@ -1212,6 +1193,7 @@
                         "life_form_id",
                         "name"
                     ],
+                    "name": null,
                     "signature": "index:life_form_id,name"
                 },
                 {
@@ -1219,6 +1201,7 @@
                     "columns": [
                         "user_id"
                     ],
+                    "name": null,
                     "signature": "index:user_id"
                 },
                 {
@@ -1226,6 +1209,7 @@
                     "columns": [
                         "is_native"
                     ],
+                    "name": null,
                     "signature": "index:is_native"
                 },
                 {
@@ -1233,6 +1217,7 @@
                     "columns": [
                         "is_invasive"
                     ],
+                    "name": null,
                     "signature": "index:is_invasive"
                 },
                 {
@@ -1240,6 +1225,7 @@
                     "columns": [
                         "family_id"
                     ],
+                    "name": null,
                     "signature": "index:family_id"
                 },
                 {
@@ -1247,6 +1233,7 @@
                     "columns": [
                         "genus_id"
                     ],
+                    "name": null,
                     "signature": "index:genus_id"
                 }
             ],
@@ -1261,7 +1248,8 @@
                 "2026_02_15_230000_add_indicator_states_to_plants_table.php",
                 "2026_02_15_231000_add_heavy_metal_resistance_to_plants_table.php",
                 "2026_02_15_232000_add_threat_category_id_to_plants_table.php",
-                "2026_02_16_001200_create_taxonomy_hierarchy_tables.php"
+                "2026_02_16_001200_create_taxonomy_hierarchy_tables.php",
+                "2026_03_28_120000_drop_unused_data_model_attributes.php"
             ]
         },
         {
@@ -1316,6 +1304,7 @@
                     "columns": [
                         "code"
                     ],
+                    "name": null,
                     "signature": "unique:code"
                 },
                 {
@@ -1323,6 +1312,7 @@
                     "columns": [
                         "code"
                     ],
+                    "name": null,
                     "signature": "index:code"
                 },
                 {
@@ -1330,6 +1320,7 @@
                     "columns": [
                         "name"
                     ],
+                    "name": null,
                     "signature": "index:name"
                 }
             ],
@@ -1393,23 +1384,9 @@
         {
             "name": "species",
             "columns": {
-                "abundance_trend": {
-                    "name": "abundance_trend",
-                    "type": "string",
-                    "nullable": true,
-                    "default": null,
-                    "references": null
-                },
                 "adult_phagy_level": {
                     "name": "adult_phagy_level",
                     "type": "enum(unbekannt, monophag, oligophag, polyphag)",
-                    "nullable": true,
-                    "default": null,
-                    "references": null
-                },
-                "color_description": {
-                    "name": "color_description",
-                    "type": "text",
                     "nullable": true,
                     "default": null,
                     "references": null
@@ -1427,13 +1404,6 @@
                     "nullable": false,
                     "default": null,
                     "references": "families.id"
-                },
-                "gender_differences": {
-                    "name": "gender_differences",
-                    "type": "text",
-                    "nullable": true,
-                    "default": null,
-                    "references": null
                 },
                 "generations_per_year": {
                     "name": "generations_per_year",
@@ -1474,34 +1444,6 @@
                     "name": "name",
                     "type": "string",
                     "nullable": false,
-                    "default": null,
-                    "references": null
-                },
-                "protection_status": {
-                    "name": "protection_status",
-                    "type": "string",
-                    "nullable": true,
-                    "default": null,
-                    "references": null
-                },
-                "pupal_duration_days": {
-                    "name": "pupal_duration_days",
-                    "type": "integer",
-                    "nullable": true,
-                    "default": null,
-                    "references": null
-                },
-                "red_list_status_de": {
-                    "name": "red_list_status_de",
-                    "type": "string",
-                    "nullable": true,
-                    "default": null,
-                    "references": null
-                },
-                "red_list_status_eu": {
-                    "name": "red_list_status_eu",
-                    "type": "string",
-                    "nullable": true,
                     "default": null,
                     "references": null
                 },
@@ -1548,6 +1490,7 @@
                         "family_id",
                         "size_category"
                     ],
+                    "name": null,
                     "signature": "index:family_id,size_category"
                 },
                 {
@@ -1555,6 +1498,7 @@
                     "columns": [
                         "user_id"
                     ],
+                    "name": null,
                     "signature": "index:user_id"
                 },
                 {
@@ -1562,6 +1506,7 @@
                     "columns": [
                         "name"
                     ],
+                    "name": null,
                     "signature": "index:name"
                 },
                 {
@@ -1569,6 +1514,7 @@
                     "columns": [
                         "genus_id"
                     ],
+                    "name": null,
                     "signature": "index:genus_id"
                 }
             ],
@@ -1578,7 +1524,8 @@
                 "2026_02_15_233000_add_sage_feeding_indicator_to_species_table.php",
                 "2026_02_16_001200_create_taxonomy_hierarchy_tables.php",
                 "2026_02_18_120000_update_species_special_features_and_drop_sage_indicator.php",
-                "2026_03_07_120000_move_phagy_levels_to_species_table.php"
+                "2026_03_07_120000_move_phagy_levels_to_species_table.php",
+                "2026_03_28_120000_drop_unused_data_model_attributes.php"
             ]
         },
         {
@@ -1627,6 +1574,7 @@
                         "species_id",
                         "distribution_area_id"
                     ],
+                    "name": null,
                     "signature": "unique:species_id,distribution_area_id"
                 }
             ],
@@ -1702,6 +1650,7 @@
                         "species_id",
                         "distribution_area_id"
                     ],
+                    "name": "species_dist_area",
                     "signature": "unique:species_id,distribution_area_id"
                 },
                 {
@@ -1710,6 +1659,7 @@
                         "species_id",
                         "status"
                     ],
+                    "name": null,
                     "signature": "index:species_id,status"
                 },
                 {
@@ -1717,6 +1667,7 @@
                     "columns": [
                         "distribution_area_id"
                     ],
+                    "name": null,
                     "signature": "index:distribution_area_id"
                 }
             ],
@@ -1779,6 +1730,7 @@
                         "species_id",
                         "distribution_area_id"
                     ],
+                    "name": null,
                     "signature": "unique:species_id,distribution_area_id"
                 },
                 {
@@ -1787,6 +1739,7 @@
                         "species_id",
                         "threat_category_id"
                     ],
+                    "name": null,
                     "signature": "index:species_id,threat_category_id"
                 },
                 {
@@ -1794,6 +1747,7 @@
                     "columns": [
                         "distribution_area_id"
                     ],
+                    "name": null,
                     "signature": "index:distribution_area_id"
                 }
             ],
@@ -1805,13 +1759,6 @@
         {
             "name": "species_genus",
             "columns": {
-                "adult_phagy_level": {
-                    "name": "adult_phagy_level",
-                    "type": "enum(unbekannt, monophag, oligophag, polyphag)",
-                    "nullable": true,
-                    "default": null,
-                    "references": null
-                },
                 "adult_preference": {
                     "name": "adult_preference",
                     "type": "enum(primaer, sekundaer)",
@@ -1854,13 +1801,6 @@
                     "default": "false",
                     "references": null
                 },
-                "larval_phagy_level": {
-                    "name": "larval_phagy_level",
-                    "type": "enum(unbekannt, monophag, oligophag, polyphag)",
-                    "nullable": true,
-                    "default": null,
-                    "references": null
-                },
                 "larval_preference": {
                     "name": "larval_preference",
                     "type": "enum(primaer, sekundaer)",
@@ -1890,6 +1830,7 @@
                         "species_id",
                         "genus_id"
                     ],
+                    "name": null,
                     "signature": "unique:species_id,genus_id"
                 },
                 {
@@ -1897,6 +1838,7 @@
                     "columns": [
                         "species_id"
                     ],
+                    "name": null,
                     "signature": "index:species_id"
                 },
                 {
@@ -1904,13 +1846,15 @@
                     "columns": [
                         "genus_id"
                     ],
+                    "name": null,
                     "signature": "index:genus_id"
                 }
             ],
             "model": "SpeciesGenus",
             "sources": [
                 "2026_02_24_110000_create_species_genus_table.php",
-                "2026_03_04_120000_add_phagy_levels_to_species_plant_and_species_genus_tables.php"
+                "2026_03_04_120000_add_phagy_levels_to_species_plant_and_species_genus_tables.php",
+                "2026_03_28_120000_drop_unused_data_model_attributes.php"
             ]
         },
         {
@@ -1959,6 +1903,7 @@
                         "species_id",
                         "habitat_id"
                     ],
+                    "name": null,
                     "signature": "unique:species_id,habitat_id"
                 }
             ],
@@ -1970,13 +1915,6 @@
         {
             "name": "species_plant",
             "columns": {
-                "adult_phagy_level": {
-                    "name": "adult_phagy_level",
-                    "type": "enum(unbekannt, monophag, oligophag, polyphag)",
-                    "nullable": true,
-                    "default": null,
-                    "references": null
-                },
                 "adult_preference": {
                     "name": "adult_preference",
                     "type": "enum(primaer, sekundaer)",
@@ -2010,13 +1948,6 @@
                     "type": "boolean",
                     "nullable": false,
                     "default": "false",
-                    "references": null
-                },
-                "larval_phagy_level": {
-                    "name": "larval_phagy_level",
-                    "type": "enum(unbekannt, monophag, oligophag, polyphag)",
-                    "nullable": true,
-                    "default": null,
                     "references": null
                 },
                 "larval_preference": {
@@ -2055,6 +1986,7 @@
                         "species_id",
                         "plant_id"
                     ],
+                    "name": null,
                     "signature": "unique:species_id,plant_id"
                 }
             ],
@@ -2063,7 +1995,8 @@
                 "2025_11_02_000007_create_pivot_tables.php",
                 "2026_02_15_234000_refactor_species_plant_to_flags_and_migrate_generation_data.php",
                 "2026_02_24_100000_add_stage_preferences_to_species_plant_table.php",
-                "2026_03_04_120000_add_phagy_levels_to_species_plant_and_species_genus_tables.php"
+                "2026_03_04_120000_add_phagy_levels_to_species_plant_and_species_genus_tables.php",
+                "2026_03_28_120000_drop_unused_data_model_attributes.php"
             ]
         },
         {
@@ -2119,6 +2052,7 @@
                         "species_id",
                         "region_id"
                     ],
+                    "name": null,
                     "signature": "unique:species_id,region_id"
                 },
                 {
@@ -2127,6 +2061,7 @@
                         "species_id",
                         "conservation_status"
                     ],
+                    "name": null,
                     "signature": "index:species_id,conservation_status"
                 },
                 {
@@ -2134,6 +2069,7 @@
                     "columns": [
                         "region_id"
                     ],
+                    "name": null,
                     "signature": "index:region_id"
                 }
             ],
@@ -2167,6 +2103,7 @@
                         "species_id",
                         "tag_id"
                     ],
+                    "name": null,
                     "signature": "unique:species_id,tag_id"
                 },
                 {
@@ -2175,6 +2112,7 @@
                         "tag_id",
                         "species_id"
                     ],
+                    "name": null,
                     "signature": "index:tag_id,species_id"
                 }
             ],
@@ -2229,6 +2167,7 @@
                         "family_id",
                         "name"
                     ],
+                    "name": null,
                     "signature": "unique:family_id,name"
                 },
                 {
@@ -2236,6 +2175,7 @@
                     "columns": [
                         "name"
                     ],
+                    "name": null,
                     "signature": "index:name"
                 }
             ],
@@ -2303,6 +2243,7 @@
                     "columns": [
                         "name"
                     ],
+                    "name": null,
                     "signature": "unique:name"
                 },
                 {
@@ -2310,6 +2251,7 @@
                     "columns": [
                         "slug"
                     ],
+                    "name": null,
                     "signature": "unique:slug"
                 },
                 {
@@ -2317,6 +2259,7 @@
                     "columns": [
                         "is_active"
                     ],
+                    "name": null,
                     "signature": "index:is_active"
                 }
             ],
@@ -2377,13 +2320,6 @@
                     "default": null,
                     "references": null
                 },
-                "threat_categories_rank_unique": {
-                    "name": "threat_categories_rank_unique",
-                    "type": "dropUnique",
-                    "nullable": false,
-                    "default": null,
-                    "references": null
-                },
                 "updated_at": {
                     "name": "updated_at",
                     "type": "timestamp",
@@ -2405,6 +2341,7 @@
                     "columns": [
                         "code"
                     ],
+                    "name": null,
                     "signature": "unique:code"
                 },
                 {
@@ -2412,6 +2349,7 @@
                     "columns": [
                         "label"
                     ],
+                    "name": null,
                     "signature": "unique:label"
                 },
                 {
@@ -2419,6 +2357,7 @@
                     "columns": [
                         "rank"
                     ],
+                    "name": null,
                     "signature": "unique:rank"
                 },
                 {
@@ -2427,6 +2366,7 @@
                         "code",
                         "label"
                     ],
+                    "name": null,
                     "signature": "unique:code,label"
                 },
                 {
@@ -2434,6 +2374,7 @@
                     "columns": [
                         "user_id"
                     ],
+                    "name": null,
                     "signature": "index:user_id"
                 }
             ],
@@ -2490,6 +2431,7 @@
                         "subfamily_id",
                         "name"
                     ],
+                    "name": null,
                     "signature": "unique:subfamily_id,name"
                 },
                 {
@@ -2497,6 +2439,7 @@
                     "columns": [
                         "name"
                     ],
+                    "name": null,
                     "signature": "index:name"
                 }
             ],
@@ -2599,6 +2542,7 @@
                     "columns": [
                         "email"
                     ],
+                    "name": null,
                     "signature": "unique:email"
                 },
                 {
@@ -2606,6 +2550,7 @@
                     "columns": [
                         "email"
                     ],
+                    "name": null,
                     "signature": "index:email"
                 },
                 {
@@ -2613,6 +2558,7 @@
                     "columns": [
                         "role"
                     ],
+                    "name": null,
                     "signature": "index:role"
                 }
             ],
@@ -2716,9 +2662,6 @@
             "fillable": [
                 "user_id",
                 "name",
-                "subfamily",
-                "genus",
-                "tribe",
                 "type",
                 "description"
             ],
@@ -2767,9 +2710,6 @@
                 "larva_end_month",
                 "flight_start_month",
                 "flight_end_month",
-                "host_plants",
-                "nectar_plants",
-                "larval_host_plants",
                 "description"
             ],
             "casts": {
@@ -2777,10 +2717,7 @@
                 "larva_start_month": "integer",
                 "larva_end_month": "integer",
                 "flight_start_month": "integer",
-                "flight_end_month": "integer",
-                "host_plants": "array",
-                "nectar_plants": "array",
-                "larval_host_plants": "array"
+                "flight_end_month": "integer"
             },
             "relations": [
                 {
@@ -2945,7 +2882,6 @@
                 "threat_category_id",
                 "name",
                 "scientific_name",
-                "family_genus",
                 "light_number",
                 "light_number_state",
                 "salt_number",
@@ -2971,7 +2907,6 @@
                 "location",
                 "is_native",
                 "is_invasive",
-                "threat_status",
                 "heavy_metal_resistance",
                 "persistence_organs"
             ],
@@ -3052,18 +2987,11 @@
                 "name",
                 "scientific_name",
                 "size_category",
-                "color_description",
                 "special_features",
-                "gender_differences",
                 "generations_per_year",
                 "hibernation_stage",
                 "adult_phagy_level",
-                "larval_phagy_level",
-                "pupal_duration_days",
-                "red_list_status_de",
-                "red_list_status_eu",
-                "abundance_trend",
-                "protection_status"
+                "larval_phagy_level"
             ],
             "casts": [],
             "relations": [

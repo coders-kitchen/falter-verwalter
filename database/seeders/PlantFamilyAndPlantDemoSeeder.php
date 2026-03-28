@@ -57,7 +57,6 @@ class PlantFamilyAndPlantDemoSeeder extends Seeder
                     'life_form_id' => $lifeFormIds[$item['life_form']],
                     'family_id' => $familyIds[$item['family']],
                     'name' => $item['name'],
-                    'family_genus' => explode(' ', $item['scientific_name'])[0] ?? null,
                     'light_number' => $light,
                     'salt_number' => $salt,
                     'temperature_number' => $temperature,
@@ -75,7 +74,6 @@ class PlantFamilyAndPlantDemoSeeder extends Seeder
                     'location' => 'Mitteleuropa',
                     'is_native' => $item['is_native'],
                     'is_invasive' => $item['is_invasive'],
-                    'threat_status' => null,
                     'heavy_metal_resistance' => $heavy,
                     'persistence_organs' => null,
                 ]
@@ -116,9 +114,6 @@ class PlantFamilyAndPlantDemoSeeder extends Seeder
             $family = Family::firstOrCreate(
                 [
                     'name' => $familyName,
-                    'subfamily' => null,
-                    'genus' => null,
-                    'tribe' => null,
                     'type' => 'plant',
                 ],
                 [

@@ -13,9 +13,6 @@ class Family extends Model
     protected $fillable = [
         'user_id',
         'name',
-        'subfamily',
-        'genus',
-        'tribe',
         'type',
         'description',
     ];
@@ -37,28 +34,6 @@ class Family extends Model
     public function subfamilies(): HasMany
     {
         return $this->hasMany(Subfamily::class);
-    }
-
-    /**
-     * Get full taxonomic classification path
-     */
-    public function getFullClassificationAttribute(): string
-    {
-        $parts = [$this->name];
-
-        if ($this->subfamily) {
-            $parts[] = $this->subfamily;
-        }
-
-        if ($this->genus) {
-            $parts[] = $this->genus;
-        }
-
-        if ($this->tribe) {
-            $parts[] = $this->tribe;
-        }
-
-        return implode(' › ', $parts);
     }
 
     /**

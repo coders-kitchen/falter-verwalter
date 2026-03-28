@@ -49,10 +49,7 @@ class FamilyManager extends Component
     public function render()
     {
         $query = Family::withCount(['species', 'plants'])
-            ->where('type', $this->type)
-            ->whereNull('subfamily')
-            ->whereNull('genus')
-            ->whereNull('tribe');
+            ->where('type', $this->type);
 
         if ($this->search) {
             $query->where(function ($q) {
@@ -90,10 +87,7 @@ class FamilyManager extends Component
         $this->validate();
 
         $existsQuery = Family::where('type', $this->type)
-            ->where('name', $this->form['name'])
-            ->whereNull('subfamily')
-            ->whereNull('genus')
-            ->whereNull('tribe');
+            ->where('name', $this->form['name']);
         if ($this->family) {
             $existsQuery->where('id', '!=', $this->family->id);
         }
@@ -105,17 +99,11 @@ class FamilyManager extends Component
         if ($this->family) {
             $this->family->update(array_merge($this->form, [
                 'type' => $this->type,
-                'subfamily' => null,
-                'genus' => null,
-                'tribe' => null,
             ]));
         } else {
             Family::create(array_merge($this->form, [
                 'user_id' => auth()->id(),
                 'type' => $this->type,
-                'subfamily' => null,
-                'genus' => null,
-                'tribe' => null,
             ]));
         }
 

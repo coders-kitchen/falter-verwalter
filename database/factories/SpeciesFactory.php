@@ -24,16 +24,11 @@ class SpeciesFactory extends Factory
             'name' => fake()->words(2, true),
             'scientific_name' => fake()->words(2, true),
             'size_category' => fake()->randomElement(['XS', 'S', 'M', 'L', 'XL']),
-            'color_description' => fake()->sentence(),
             'special_features' => fake()->sentence(),
-            'gender_differences' => fake()->sentence(),
             'generations_per_year' => fake()->numberBetween(1, 3),
             'hibernation_stage' => fake()->randomElement(['egg', 'larva', 'pupa', 'adult']),
-            'pupal_duration_days' => fake()->numberBetween(5, 300),
-            'red_list_status_de' => fake()->randomElement(['0', '1', '2', '3', 'R', 'D', 'G']),
-            'red_list_status_eu' => fake()->randomElement(['LC', 'NT', 'VU', 'EN', 'CR']),
-            'abundance_trend' => fake()->randomElement(['increasing', 'stable', 'decreasing']),
-            'protection_status' => fake()->randomElement(['none', 'protected', 'strictly_protected']),
+            'adult_phagy_level' => fake()->randomElement(['unbekannt', 'monophag', 'oligophag', 'polyphag']),
+            'larval_phagy_level' => fake()->randomElement(['unbekannt', 'monophag', 'oligophag', 'polyphag']),
         ];
     }
 }

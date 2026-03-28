@@ -1,6 +1,6 @@
 # Data Model Schema
 
-- Generated at: 2026-03-18T21:15:50+00:00
+- Generated at: 2026-03-28T06:55:55+00:00
 - Source: `app/Models` + `database/migrations`
 - Note: Static extraction from source files. Treat as a context snapshot.
 
@@ -97,17 +97,14 @@ Indexes:
 ## `families`
 
 - Model: `Family`
-- Migrations: `2025_11_02_000004_create_families_table.php`
+- Migrations: `2025_11_02_000004_create_families_table.php`, `2026_03_28_120000_drop_unused_data_model_attributes.php`
 
 | Column | Type | Nullable | Default | References |
 | --- | --- | --- | --- | --- |
 | `created_at` | `timestamp` | yes | `` | `` |
 | `description` | `text` | yes | `` | `` |
-| `genus` | `string(100)` | yes | `` | `` |
 | `id` | `bigint` | no | `` | `` |
 | `name` | `string(100)` | no | `` | `` |
-| `subfamily` | `string(100)` | yes | `` | `` |
-| `tribe` | `string(100)` | yes | `` | `` |
 | `type` | `enum(butterfly, plant)` | no | `butterfly` | `` |
 | `updated_at` | `timestamp` | yes | `` | `` |
 | `user_id` | `foreignId` | no | `` | `users.id` |
@@ -117,6 +114,7 @@ Indexes:
 - `index` on `user_id`
 - `index` on `type`
 - `unique` on `name`, `subfamily`, `genus`, `tribe`, `type`
+- `unique` on `name`, `type`
 
 ## `genera`
 
@@ -139,7 +137,7 @@ Indexes:
 ## `generations`
 
 - Model: `Generation`
-- Migrations: `2025_11_02_135000_create_generations_table.php`, `2025_11_02_135100_update_generations_separate_plant_types.php`
+- Migrations: `2025_11_02_135000_create_generations_table.php`, `2025_11_02_135100_update_generations_separate_plant_types.php`, `2026_03_28_120000_drop_unused_data_model_attributes.php`
 
 | Column | Type | Nullable | Default | References |
 | --- | --- | --- | --- | --- |
@@ -148,12 +146,9 @@ Indexes:
 | `flight_end_month` | `integer` | no | `` | `` |
 | `flight_start_month` | `integer` | no | `` | `` |
 | `generation_number` | `integer` | no | `` | `` |
-| `host_plants` | `json` | yes | `` | `` |
 | `id` | `bigint` | no | `` | `` |
 | `larva_end_month` | `integer` | no | `` | `` |
 | `larva_start_month` | `integer` | no | `` | `` |
-| `larval_host_plants` | `json` | yes | `` | `` |
-| `nectar_plants` | `json` | yes | `` | `` |
 | `species_id` | `foreignId` | no | `` | `species.id` |
 | `updated_at` | `timestamp` | yes | `` | `` |
 | `user_id` | `foreignId` | no | `` | `users.id` |
@@ -222,7 +217,7 @@ Indexes:
 ## `plants`
 
 - Model: `Plant`
-- Migrations: `2025_11_02_000005_create_plants_table.php`, `2025_11_02_140001_add_family_id_to_plants.php`, `2026_02_15_210000_change_plant_heigth_to_range.php`, `2026_02_15_210100_change_plant_bloom_month_range.php`, `2026_02_15_210200_change_plant_add_salt_number.php`, `2026_02_15_220000_drop_legacy_plant_columns.php`, `2026_02_15_230000_add_indicator_states_to_plants_table.php`, `2026_02_15_231000_add_heavy_metal_resistance_to_plants_table.php`, `2026_02_15_232000_add_threat_category_id_to_plants_table.php`, `2026_02_16_001200_create_taxonomy_hierarchy_tables.php`
+- Migrations: `2025_11_02_000005_create_plants_table.php`, `2025_11_02_140001_add_family_id_to_plants.php`, `2026_02_15_210000_change_plant_heigth_to_range.php`, `2026_02_15_210100_change_plant_bloom_month_range.php`, `2026_02_15_210200_change_plant_add_salt_number.php`, `2026_02_15_220000_drop_legacy_plant_columns.php`, `2026_02_15_230000_add_indicator_states_to_plants_table.php`, `2026_02_15_231000_add_heavy_metal_resistance_to_plants_table.php`, `2026_02_15_232000_add_threat_category_id_to_plants_table.php`, `2026_02_16_001200_create_taxonomy_hierarchy_tables.php`, `2026_03_28_120000_drop_unused_data_model_attributes.php`
 
 | Column | Type | Nullable | Default | References |
 | --- | --- | --- | --- | --- |
@@ -232,7 +227,6 @@ Indexes:
 | `continentality_number` | `integer` | yes | `` | `` |
 | `continentality_number_state` | `string(10)` | no | `numeric` | `` |
 | `created_at` | `timestamp` | yes | `` | `` |
-| `family_genus` | `string` | yes | `` | `` |
 | `family_id` | `foreignId` | yes | `` | `families.id` |
 | `genus_id` | `foreignId` | yes | `` | `genera.id` |
 | `heavy_metal_resistance` | `string` | no | `nicht schwermetallresistent` | `` |
@@ -262,7 +256,6 @@ Indexes:
 | `temperature_number` | `integer` | yes | `` | `` |
 | `temperature_number_state` | `string(10)` | no | `numeric` | `` |
 | `threat_category_id` | `foreignId` | yes | `` | `threat_categories.id` |
-| `threat_status` | `string` | yes | `` | `` |
 | `updated_at` | `timestamp` | yes | `` | `` |
 | `user_id` | `foreignId` | no | `` | `users.id` |
 
@@ -308,26 +301,19 @@ Indexes:
 ## `species`
 
 - Model: `Species`
-- Migrations: `2025_11_02_000006_create_species_table.php`, `2026_02_15_233000_add_sage_feeding_indicator_to_species_table.php`, `2026_02_16_001200_create_taxonomy_hierarchy_tables.php`, `2026_02_18_120000_update_species_special_features_and_drop_sage_indicator.php`, `2026_03_07_120000_move_phagy_levels_to_species_table.php`
+- Migrations: `2025_11_02_000006_create_species_table.php`, `2026_02_15_233000_add_sage_feeding_indicator_to_species_table.php`, `2026_02_16_001200_create_taxonomy_hierarchy_tables.php`, `2026_02_18_120000_update_species_special_features_and_drop_sage_indicator.php`, `2026_03_07_120000_move_phagy_levels_to_species_table.php`, `2026_03_28_120000_drop_unused_data_model_attributes.php`
 
 | Column | Type | Nullable | Default | References |
 | --- | --- | --- | --- | --- |
-| `abundance_trend` | `string` | yes | `` | `` |
 | `adult_phagy_level` | `enum(unbekannt, monophag, oligophag, polyphag)` | yes | `` | `` |
-| `color_description` | `text` | yes | `` | `` |
 | `created_at` | `timestamp` | yes | `` | `` |
 | `family_id` | `foreignId` | no | `` | `families.id` |
-| `gender_differences` | `text` | yes | `` | `` |
 | `generations_per_year` | `integer` | yes | `` | `` |
 | `genus_id` | `foreignId` | yes | `` | `genera.id` |
 | `hibernation_stage` | `enum(egg, larva, pupa, adult)` | yes | `` | `` |
 | `id` | `bigint` | no | `` | `` |
 | `larval_phagy_level` | `enum(unbekannt, monophag, oligophag, polyphag)` | yes | `` | `` |
 | `name` | `string` | no | `` | `` |
-| `protection_status` | `string` | yes | `` | `` |
-| `pupal_duration_days` | `integer` | yes | `` | `` |
-| `red_list_status_de` | `string` | yes | `` | `` |
-| `red_list_status_eu` | `string` | yes | `` | `` |
 | `scientific_name` | `string` | yes | `` | `` |
 | `size_category` | `enum(XS, S, M, L, XL)` | no | `` | `` |
 | `special_features` | `string` | yes | `` | `` |
@@ -397,18 +383,16 @@ Indexes:
 ## `species_genus`
 
 - Model: `SpeciesGenus`
-- Migrations: `2026_02_24_110000_create_species_genus_table.php`, `2026_03_04_120000_add_phagy_levels_to_species_plant_and_species_genus_tables.php`
+- Migrations: `2026_02_24_110000_create_species_genus_table.php`, `2026_03_04_120000_add_phagy_levels_to_species_plant_and_species_genus_tables.php`, `2026_03_28_120000_drop_unused_data_model_attributes.php`
 
 | Column | Type | Nullable | Default | References |
 | --- | --- | --- | --- | --- |
-| `adult_phagy_level` | `enum(unbekannt, monophag, oligophag, polyphag)` | yes | `` | `` |
 | `adult_preference` | `enum(primaer, sekundaer)` | yes | `` | `` |
 | `created_at` | `timestamp` | yes | `` | `` |
 | `genus_id` | `foreignId` | no | `` | `genera.id` |
 | `id` | `bigint` | no | `` | `` |
 | `is_larval_host` | `boolean` | no | `false` | `` |
 | `is_nectar` | `boolean` | no | `false` | `` |
-| `larval_phagy_level` | `enum(unbekannt, monophag, oligophag, polyphag)` | yes | `` | `` |
 | `larval_preference` | `enum(primaer, sekundaer)` | yes | `` | `` |
 | `species_id` | `foreignId` | no | `` | `species.id` |
 | `updated_at` | `timestamp` | yes | `` | `` |
@@ -436,17 +420,15 @@ Indexes:
 ## `species_plant`
 
 - Model: `SpeciesPlant`
-- Migrations: `2025_11_02_000007_create_pivot_tables.php`, `2026_02_15_234000_refactor_species_plant_to_flags_and_migrate_generation_data.php`, `2026_02_24_100000_add_stage_preferences_to_species_plant_table.php`, `2026_03_04_120000_add_phagy_levels_to_species_plant_and_species_genus_tables.php`
+- Migrations: `2025_11_02_000007_create_pivot_tables.php`, `2026_02_15_234000_refactor_species_plant_to_flags_and_migrate_generation_data.php`, `2026_02_24_100000_add_stage_preferences_to_species_plant_table.php`, `2026_03_04_120000_add_phagy_levels_to_species_plant_and_species_genus_tables.php`, `2026_03_28_120000_drop_unused_data_model_attributes.php`
 
 | Column | Type | Nullable | Default | References |
 | --- | --- | --- | --- | --- |
-| `adult_phagy_level` | `enum(unbekannt, monophag, oligophag, polyphag)` | yes | `` | `` |
 | `adult_preference` | `enum(primaer, sekundaer)` | yes | `` | `` |
 | `created_at` | `timestamp` | yes | `` | `` |
 | `id` | `bigint` | no | `` | `` |
 | `is_larval_host` | `boolean` | no | `false` | `` |
 | `is_nectar` | `boolean` | no | `false` | `` |
-| `larval_phagy_level` | `enum(unbekannt, monophag, oligophag, polyphag)` | yes | `` | `` |
 | `larval_preference` | `enum(primaer, sekundaer)` | yes | `` | `` |
 | `plant_id` | `foreignId` | no | `` | `plants.id` |
 | `species_id` | `foreignId` | no | `` | `species.id` |
@@ -537,7 +519,6 @@ Indexes:
 | `id` | `bigint` | no | `` | `` |
 | `label` | `string(40)` | no | `` | `` |
 | `rank` | `integer` | no | `` | `` |
-| `threat_categories_rank_unique` | `dropUnique` | no | `` | `` |
 | `updated_at` | `timestamp` | yes | `` | `` |
 | `user_id` | `foreignId` | no | `` | `users.id` |
 

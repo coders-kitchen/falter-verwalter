@@ -1,6 +1,6 @@
 # Data Model Relations
 
-- Generated at: 2026-03-18T21:15:50+00:00
+- Generated at: 2026-03-28T06:55:55+00:00
 - Source: Eloquent relation methods in `app/Models`
 
 ## `ChangelogEntry`
@@ -39,7 +39,7 @@
 
 - Table: `families`
 - File: `app/Models/Family.php`
-- Fillable: `user_id`, `name`, `subfamily`, `genus`, `tribe`, `type`, `description`
+- Fillable: `user_id`, `name`, `type`, `description`
 - Casts: `type:string`
 
 | Method | Relation | Target | Details |
@@ -52,8 +52,8 @@
 
 - Table: `generations`
 - File: `app/Models/Generation.php`
-- Fillable: `user_id`, `species_id`, `generation_number`, `larva_start_month`, `larva_end_month`, `flight_start_month`, `flight_end_month`, `host_plants`, `nectar_plants`, `larval_host_plants`, `description`
-- Casts: `generation_number:integer`, `larva_start_month:integer`, `larva_end_month:integer`, `flight_start_month:integer`, `flight_end_month:integer`, `host_plants:array`, `nectar_plants:array`, `larval_host_plants:array`
+- Fillable: `user_id`, `species_id`, `generation_number`, `larva_start_month`, `larva_end_month`, `flight_start_month`, `flight_end_month`, `description`
+- Casts: `generation_number:integer`, `larva_start_month:integer`, `larva_end_month:integer`, `flight_start_month:integer`, `flight_end_month:integer`
 
 | Method | Relation | Target | Details |
 | --- | --- | --- | --- |
@@ -101,7 +101,7 @@
 
 - Table: `plants`
 - File: `app/Models/Plant.php`
-- Fillable: `user_id`, `life_form_id`, `family_id`, `genus_id`, `threat_category_id`, `name`, `scientific_name`, `family_genus`, `light_number`, `light_number_state`, `salt_number`, `salt_number_state`, `temperature_number`, `temperature_number_state`, `continentality_number`, `continentality_number_state`, `reaction_number`, `reaction_number_state`, `moisture_number`, `moisture_number_state`, `moisture_variation`, `moisture_variation_state`, `nitrogen_number`, `nitrogen_number_state`, `bloom_start_month`, `bloom_end_month`, `bloom_color`, `plant_height_cm_from`, `plant_height_cm_until`, `lifespan`, `location`, `is_native`, `is_invasive`, `threat_status`, `heavy_metal_resistance`, `persistence_organs`
+- Fillable: `user_id`, `life_form_id`, `family_id`, `genus_id`, `threat_category_id`, `name`, `scientific_name`, `light_number`, `light_number_state`, `salt_number`, `salt_number_state`, `temperature_number`, `temperature_number_state`, `continentality_number`, `continentality_number_state`, `reaction_number`, `reaction_number_state`, `moisture_number`, `moisture_number_state`, `moisture_variation`, `moisture_variation_state`, `nitrogen_number`, `nitrogen_number_state`, `bloom_start_month`, `bloom_end_month`, `bloom_color`, `plant_height_cm_from`, `plant_height_cm_until`, `lifespan`, `location`, `is_native`, `is_invasive`, `heavy_metal_resistance`, `persistence_organs`
 - Casts: `is_native:boolean`, `is_invasive:boolean`
 
 | Method | Relation | Target | Details |
@@ -117,7 +117,7 @@
 
 - Table: `species`
 - File: `app/Models/Species.php`
-- Fillable: `user_id`, `family_id`, `genus_id`, `name`, `scientific_name`, `size_category`, `color_description`, `special_features`, `gender_differences`, `generations_per_year`, `hibernation_stage`, `adult_phagy_level`, `larval_phagy_level`, `pupal_duration_days`, `red_list_status_de`, `red_list_status_eu`, `abundance_trend`, `protection_status`
+- Fillable: `user_id`, `family_id`, `genus_id`, `name`, `scientific_name`, `size_category`, `special_features`, `generations_per_year`, `hibernation_stage`, `adult_phagy_level`, `larval_phagy_level`
 
 | Method | Relation | Target | Details |
 | --- | --- | --- | --- |

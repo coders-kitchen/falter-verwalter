@@ -29,20 +29,11 @@ class SpeciesResource extends JsonResource
                 ];
             }),
             'size_category' => $this->size_category,
-            'color_description' => $this->color_description,
             'special_features' => $this->special_features,
-            'gender_differences' => $this->gender_differences,
             'generations_per_year' => $this->generations_per_year,
             'hibernation_stage' => $this->hibernation_stage,
             'adult_phagy_level' => $this->adult_phagy_level,
             'larval_phagy_level' => $this->larval_phagy_level,
-            'pupal_duration_days' => $this->pupal_duration_days,
-            'red_list_status' => [
-                'de' => $this->red_list_status_de,
-                'eu' => $this->red_list_status_eu,
-            ],
-            'abundance_trend' => $this->abundance_trend,
-            'protection_status' => $this->protection_status,
             'distribution_areas' => $this->whenLoaded('distributionAreas', DistributionAreaResource::collection($this->distributionAreas)),
             'habitats' => $this->whenLoaded('habitats', HabitatResource::collection($this->habitats)),
             'tags' => $this->whenLoaded('tags', function () {

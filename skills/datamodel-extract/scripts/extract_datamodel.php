@@ -376,6 +376,11 @@ final class DataModelExtractor
             return;
         }
 
+        if (preg_match("/^\$table->drop(Index|Unique)\('([^']+)'\)$/", $statement, $match)) {
+            $this->dropIndexByName($tableName, strtolower($match[1]), $match[2]);
+            return;
+        }
+
         if ($this->applyIndexStatement($tableName, $statement)) {
             return;
         }
@@ -384,6 +389,10 @@ final class DataModelExtractor
             $method = $match[1];
             $args = $match[2];
             $chain = $match[3];
+
+            if (str_starts_with($method, 'drop')) {
+                return;
+            }
 
             $column = $this->parseColumnDefinition($tableName, $method, $args, $chain);
             if ($column !== null) {
@@ -403,7 +412,7 @@ final class DataModelExtractor
             return true;
         }
 
-        $this->addIndex($tableName, $match[1], $columns);
+        $this->addIndex($tableName, $match[1], $columns, $this->extractIndexName($match[2]));
         return true;
     }
 
@@ -454,11 +463,11 @@ final class DataModelExtractor
     /**
      * @param list<string> $columns
      */
-    private function addIndex(string $tableName, string $type, array $columns): void
+    private function addIndex(string $tableName, string $type, array $columns, ?string $name = null): void
     {
         $signature = $type . ':' . implode(',', $columns);
         foreach ($this->tables[$tableName]['indexes'] as $existing) {
-            if ($existing['signature'] === $signature) {
+            if ($existing['signature'] === $signature || ($name !== null && ($existing['name'] ?? null) === $name)) {
                 return;
             }
         }
@@ -466,8 +475,17 @@ final class DataModelExtractor
         $this->tables[$tableName]['indexes'][] = [
             'type' => $type,
             'columns' => $columns,
+            'name' => $name,
             'signature' => $signature,
         ];
+    }
+
+    private function dropIndexByName(string $tableName, string $type, string $name): void
+    {
+        $this->tables[$tableName]['indexes'] = array_values(array_filter(
+            $this->tables[$tableName]['indexes'],
+            static fn (array $index): bool => !($index['type'] === $type && ($index['name'] ?? null) === $name)
+        ));
     }
 
     private function normalizeColumnType(string $method): string
@@ -497,6 +515,15 @@ final class DataModelExtractor
         }
 
         return [];
+    }
+
+    private function extractIndexName(string $raw): ?string
+    {
+        if (preg_match('/^\[[^\]]*\]\s*,\s*\'([^\']+)\'/', trim($raw), $match)) {
+            return $match[1];
+        }
+
+        return null;
     }
 
     /**
