@@ -308,6 +308,17 @@ Quelle: features/feature_distribution_area_layer_hierarchy.md",
                 'is_active' => true,
                 'commit_refs' => [],
             ],
+            [
+                'version' => '2026.03.28.1',
+                'title' => 'Unbenutzte Datenmodell-Attribute wurden entfernt',
+                'summary' => 'Nicht mehr genutzte Altattribute wurden aus Schema und Pflegecode bereinigt.',
+                'details_public' => null,
+                'details_admin' => "Admin: Legacy-Felder in Arten, Pflanzen, Familien, Generationen sowie Pflanzen-/Gattungszuordnungen wurden aus Migrationen, Models, Requests, Resources, Seedern und Livewire-Pfaden entfernt; die Familien-Dubletten bleiben bewusst fuer eine manuelle Nachbereinigung bestehen.\nQuelle: features/feature_unused_data_model_attribute_cleanup.md",
+                'audience' => 'admin',
+                'published_at' => '2026-03-28T12:00:00+01:00',
+                'is_active' => true,
+                'commit_refs' => [],
+            ],
 
         ];
 
