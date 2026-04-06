@@ -69,6 +69,9 @@
             </div>
             <div class="text-sm opacity-75">
                 <p>&copy; {{ date('Y') }} Falter Verwalter. Alle Rechte vorbehalten.</p>
+                <p class="mt-2">
+                    <a href="{{ route('impressum.index') }}" class="link link-hover">Impressum</a>
+                </p>
             </div>
         </div>
     </footer>

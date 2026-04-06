@@ -319,6 +319,17 @@ Quelle: features/feature_distribution_area_layer_hierarchy.md",
                 'is_active' => true,
                 'commit_refs' => [],
             ],
+            [
+                'version' => '2026.04.06.1',
+                'title' => 'Impressum ist jetzt oeffentlich verfuegbar und pflegbar',
+                'summary' => 'Die Website hat jetzt eine eigene Impressum-Seite und eine zentrale Pflege im Admin-Bereich.',
+                'details_public' => "Public: Neue Seite /impressum mit Anbieter-, Adress- und Kontaktangaben; bei fehlender Konfiguration wird ein sicherer Platzhalter statt einer Fehlseite angezeigt.\nQuelle: specs/003-admin-impressum/spec.md",
+                'details_admin' => "Admin: Neues Impressum unter /admin/impressum mit validierten Pflichtfeldern, optionalem Freitext sowie Schutz vor unvollstaendiger Veroeffentlichung.\nQuelle: specs/003-admin-impressum/spec.md",
+                'audience' => 'both',
+                'published_at' => '2026-04-06T12:00:00+02:00',
+                'is_active' => true,
+                'commit_refs' => [],
+            ],
 
         ];
 

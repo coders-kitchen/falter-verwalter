@@ -162,6 +162,13 @@
                                         <span class="sidebar-link-text transition-opacity duration-300" style="opacity: 1;">Changelog</span>
                                     </a>
                                 </li>
+                                @if(Auth::user()->isAdmin())
+                                    <li>
+                                        <a href="{{ route('admin.impressum.index') }}" @class(['active' => request()->routeIs('admin.impressum.*'), 'block py-1 px-3 rounded hover:bg-base-300 transition-colors']) title="Impressum verwalten">
+                                            <span class="sidebar-link-text transition-opacity duration-300" style="opacity: 1;">Impressum</span>
+                                        </a>
+                                    </li>
+                                @endif
                             </ul>
                         </details>
                     </li>

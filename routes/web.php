@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\LegalNotice;
 use Illuminate\Support\Facades\Route;
 
 // Public Routes (Visitor-facing, no authentication required)
@@ -53,6 +54,12 @@ Route::get('/changelog', function () {
     }
     return view('public.changelog');
 })->name('changelog.index');
+
+Route::get('/impressum', function () {
+    return view('public.impressum', [
+        'legalNotice' => LegalNotice::current(),
+    ]);
+})->name('impressum.index');
 
 
 // Admin Routes (authenticated)
@@ -110,6 +117,12 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::get('changelog', function () {
         return view('admin.changelog');
     })->name('changelog.index');
+
+    Route::get('impressum', function () {
+        abort_unless(auth()->user()?->isAdmin(), 403);
+
+        return view('admin.impressum');
+    })->name('impressum.index');
 
     Route::get('users', function () {
         return view('admin.users');
