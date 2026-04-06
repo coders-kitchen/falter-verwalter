@@ -45,3 +45,10 @@ A skill is a set of local instructions to follow that is stored in a `SKILL.md` 
 - If a skill file cannot be read, say so briefly and continue with best-effort fallback.
 - Generated context files are derived artifacts and can become stale; refresh them after schema-relevant changes.
 - Do not assume a skill is active across turns unless retriggered.
+
+## Active Technologies
+- PHP 8.2, Laravel 12 + Laravel Framework, Eloquent ORM, Livewire, Volt/Flux starter stack, Blade (003-admin-impressum)
+- Existing relational Laravel database via migrations and Eloquent (003-admin-impressum)
+
+## Recent Changes
+- 003-admin-impressum: Added PHP 8.2, Laravel 12 + Laravel Framework, Eloquent ORM, Livewire, Volt/Flux starter stack, Blade
