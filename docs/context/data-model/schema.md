@@ -1,6 +1,6 @@
 # Data Model Schema
 
-- Generated at: 2026-03-28T06:55:55+00:00
+- Generated at: 2026-04-06T16:42:36+00:00
 - Source: `app/Models` + `database/migrations`
 - Note: Static extraction from source files. Treat as a context snapshot.
 
@@ -114,7 +114,6 @@ Indexes:
 - `index` on `user_id`
 - `index` on `type`
 - `unique` on `name`, `subfamily`, `genus`, `tribe`, `type`
-- `unique` on `name`, `type`
 
 ## `genera`
 
@@ -178,6 +177,24 @@ Indexes:
 - `index` on `parent_id`, `level`
 - `index` on `user_id`
 - `unique` on `user_id`, `name`, `parent_id`
+
+## `legal_notices`
+
+- Model: `LegalNotice`
+- Migrations: `2026_04_06_100000_create_legal_notices_table.php`
+
+| Column | Type | Nullable | Default | References |
+| --- | --- | --- | --- | --- |
+| `city` | `string` | no | `` | `` |
+| `created_at` | `timestamp` | yes | `` | `` |
+| `email` | `string` | no | `` | `` |
+| `id` | `bigint` | no | `` | `` |
+| `phone` | `string(100)` | yes | `` | `` |
+| `postal_code` | `string(32)` | no | `` | `` |
+| `publisher_name` | `string` | no | `` | `` |
+| `street_address` | `string` | no | `` | `` |
+| `supplementary_text` | `text` | yes | `` | `` |
+| `updated_at` | `timestamp` | yes | `` | `` |
 
 ## `life_forms`
 

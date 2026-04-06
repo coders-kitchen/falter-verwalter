@@ -32,9 +32,9 @@ description: "Task list for configurable legal notice implementation"
 
 **Purpose**: Prepare the feature scaffolding and align naming/entry points with the current Laravel app structure.
 
-- [ ] T001 Review the feature artifacts in `specs/003-admin-impressum/spec.md`, `specs/003-admin-impressum/plan.md`, and `specs/003-admin-impressum/data-model.md`
-- [ ] T002 [P] Review existing admin/public route and layout patterns in `routes/web.php`, `resources/views/layouts/app.blade.php`, and `resources/views/layouts/public.blade.php`
-- [ ] T003 [P] Review current admin authorization behavior in `app/Models/User.php` and `tests/Feature/DashboardTest.php`
+- [x] T001 Review the feature artifacts in `specs/003-admin-impressum/spec.md`, `specs/003-admin-impressum/plan.md`, and `specs/003-admin-impressum/data-model.md`
+- [x] T002 [P] Review existing admin/public route and layout patterns in `routes/web.php`, `resources/views/layouts/app.blade.php`, and `resources/views/layouts/public.blade.php`
+- [x] T003 [P] Review current admin authorization behavior in `app/Models/User.php` and `tests/Feature/DashboardTest.php`
 
 ---
 
@@ -44,14 +44,14 @@ description: "Task list for configurable legal notice implementation"
 
 **⚠️ CRITICAL**: No user story work should begin until this phase is complete.
 
-- [ ] T004 Create the legal notice migration in `database/migrations/*_create_legal_notices_table.php`
-- [ ] T005 [P] Create the singleton-backed Eloquent model in `app/Models/LegalNotice.php`
-- [ ] T006 Update public and admin route registration in `routes/web.php` for `impressum.index` and `admin.impressum.index`
-- [ ] T007 Create the admin page wrapper in `resources/views/admin/impressum.blade.php`
-- [ ] T008 Create the public page view shell in `resources/views/public/impressum.blade.php`
-- [ ] T009 Create the admin Livewire component class in `app/Livewire/ImpressumManager.php`
-- [ ] T010 Create the admin Livewire component view in `resources/views/livewire/impressum-manager.blade.php`
-- [ ] T011 Add explicit admin-only access enforcement for the new admin page in `routes/web.php` and `app/Livewire/ImpressumManager.php`
+- [x] T004 Create the legal notice migration in `database/migrations/*_create_legal_notices_table.php`
+- [x] T005 [P] Create the singleton-backed Eloquent model in `app/Models/LegalNotice.php`
+- [x] T006 Update public and admin route registration in `routes/web.php` for `impressum.index` and `admin.impressum.index`
+- [x] T007 Create the admin page wrapper in `resources/views/admin/impressum.blade.php`
+- [x] T008 Create the public page view shell in `resources/views/public/impressum.blade.php`
+- [x] T009 Create the admin Livewire component class in `app/Livewire/ImpressumManager.php`
+- [x] T010 Create the admin Livewire component view in `resources/views/livewire/impressum-manager.blade.php`
+- [x] T011 Add explicit admin-only access enforcement for the new admin page in `routes/web.php` and `app/Livewire/ImpressumManager.php`
 
 **Checkpoint**: Migration, model, routes, and admin page skeleton exist so user stories can be implemented safely.
 
@@ -65,16 +65,16 @@ description: "Task list for configurable legal notice implementation"
 
 ### Tests for User Story 1
 
-- [ ] T012 [P] [US1] Add admin route access tests for the Impressum page in `tests/Feature/DashboardTest.php`
-- [ ] T013 [P] [US1] Create Livewire save/create/update tests in `tests/Feature/Livewire/ImpressumManagerTest.php`
+- [x] T012 [P] [US1] Add admin route access tests for the Impressum page in `tests/Feature/DashboardTest.php`
+- [x] T013 [P] [US1] Create Livewire save/create/update tests in `tests/Feature/Livewire/ImpressumManagerTest.php`
 
 ### Implementation for User Story 1
 
-- [ ] T014 [US1] Implement fillable fields, casts, and singleton lookup helpers in `app/Models/LegalNotice.php`
-- [ ] T015 [US1] Implement form state loading, save logic, and success notifications in `app/Livewire/ImpressumManager.php`
-- [ ] T016 [US1] Build the admin Impressum form with required and optional fields in `resources/views/livewire/impressum-manager.blade.php`
-- [ ] T017 [US1] Mount the Livewire Impressum manager on the admin page in `resources/views/admin/impressum.blade.php`
-- [ ] T018 [US1] Add the admin sidebar navigation entry for the Impressum page in `resources/views/layouts/app.blade.php`
+- [x] T014 [US1] Implement fillable fields, casts, and singleton lookup helpers in `app/Models/LegalNotice.php`
+- [x] T015 [US1] Implement form state loading, save logic, and success notifications in `app/Livewire/ImpressumManager.php`
+- [x] T016 [US1] Build the admin Impressum form with required and optional fields in `resources/views/livewire/impressum-manager.blade.php`
+- [x] T017 [US1] Mount the Livewire Impressum manager on the admin page in `resources/views/admin/impressum.blade.php`
+- [x] T018 [US1] Add the admin sidebar navigation entry for the Impressum page in `resources/views/layouts/app.blade.php`
 
 **Checkpoint**: Admins can maintain one persisted Impressum record end-to-end.
 
@@ -88,14 +88,14 @@ description: "Task list for configurable legal notice implementation"
 
 ### Tests for User Story 2
 
-- [ ] T019 [P] [US2] Create public page rendering and fallback tests in `tests/Feature/ImpressumPageTest.php`
-- [ ] T020 [P] [US2] Extend public page tests in `tests/Feature/ImpressumPageTest.php` to cover optional phone and supplementary text visibility
+- [x] T019 [P] [US2] Create public page rendering and fallback tests in `tests/Feature/ImpressumPageTest.php`
+- [x] T020 [P] [US2] Extend public page tests in `tests/Feature/ImpressumPageTest.php` to cover optional phone and supplementary text visibility
 
 ### Implementation for User Story 2
 
-- [ ] T021 [US2] Implement public route rendering and fallback data loading in `routes/web.php`
-- [ ] T022 [US2] Build the public Impressum page content blocks and empty-state fallback in `resources/views/public/impressum.blade.php`
-- [ ] T023 [US2] Add the footer link to the public layout in `resources/views/layouts/public.blade.php`
+- [x] T021 [US2] Implement public route rendering and fallback data loading in `routes/web.php`
+- [x] T022 [US2] Build the public Impressum page content blocks and empty-state fallback in `resources/views/public/impressum.blade.php`
+- [x] T023 [US2] Add the footer link to the public layout in `resources/views/layouts/public.blade.php`
 
 **Checkpoint**: The public Impressum page is always reachable and correctly reflects the latest saved record.
 
@@ -109,14 +109,14 @@ description: "Task list for configurable legal notice implementation"
 
 ### Tests for User Story 3
 
-- [ ] T024 [P] [US3] Add validation failure coverage for required fields and invalid email in `tests/Feature/Livewire/ImpressumManagerTest.php`
-- [ ] T025 [P] [US3] Add persisted-state protection coverage after invalid submit in `tests/Feature/Livewire/ImpressumManagerTest.php`
+- [x] T024 [P] [US3] Add validation failure coverage for required fields and invalid email in `tests/Feature/Livewire/ImpressumManagerTest.php`
+- [x] T025 [P] [US3] Add persisted-state protection coverage after invalid submit in `tests/Feature/Livewire/ImpressumManagerTest.php`
 
 ### Implementation for User Story 3
 
-- [ ] T026 [US3] Add validation rules, custom messages, and field attribute labels in `app/Livewire/ImpressumManager.php`
-- [ ] T027 [US3] Add inline validation error rendering and required/optional field hints in `resources/views/livewire/impressum-manager.blade.php`
-- [ ] T028 [US3] Ensure invalid submissions do not overwrite persisted content in `app/Livewire/ImpressumManager.php`
+- [x] T026 [US3] Add validation rules, custom messages, and field attribute labels in `app/Livewire/ImpressumManager.php`
+- [x] T027 [US3] Add inline validation error rendering and required/optional field hints in `resources/views/livewire/impressum-manager.blade.php`
+- [x] T028 [US3] Ensure invalid submissions do not overwrite persisted content in `app/Livewire/ImpressumManager.php`
 
 **Checkpoint**: The admin form blocks incomplete publication and protects the last valid public content.
 
@@ -126,9 +126,9 @@ description: "Task list for configurable legal notice implementation"
 
 **Purpose**: Finish regression coverage, consistency, and local verification across all stories.
 
-- [ ] T029 [P] Add route-name and access regression assertions for non-admin authenticated users in `tests/Feature/DashboardTest.php` and `tests/Feature/Livewire/ImpressumManagerTest.php`
-- [ ] T030 [P] Verify local developer instructions still match implementation in `specs/003-admin-impressum/quickstart.md`
-- [ ] T031 Run and fix the focused feature test suite from `tests/Feature/DashboardTest.php`, `tests/Feature/ImpressumPageTest.php`, and `tests/Feature/Livewire/ImpressumManagerTest.php`
+- [x] T029 [P] Add route-name and access regression assertions for non-admin authenticated users in `tests/Feature/DashboardTest.php` and `tests/Feature/Livewire/ImpressumManagerTest.php`
+- [x] T030 [P] Verify local developer instructions still match implementation in `specs/003-admin-impressum/quickstart.md`
+- [x] T031 Run and fix the focused feature test suite from `tests/Feature/DashboardTest.php`, `tests/Feature/ImpressumPageTest.php`, and `tests/Feature/Livewire/ImpressumManagerTest.php`
 
 ---
 

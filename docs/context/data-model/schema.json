@@ -1,5 +1,5 @@
 {
-    "generated_at": "2026-03-28T06:55:55+00:00",
+    "generated_at": "2026-04-06T16:42:36+00:00",
     "source": {
         "models_dir": "app/Models",
         "migrations_dir": "database/migrations"
@@ -486,15 +486,6 @@
                     ],
                     "name": "families_hierarchical_unique",
                     "signature": "unique:name,subfamily,genus,tribe,type"
-                },
-                {
-                    "type": "unique",
-                    "columns": [
-                        "name",
-                        "type"
-                    ],
-                    "name": "families_name_type_unique",
-                    "signature": "unique:name,type"
                 }
             ],
             "model": "Family",
@@ -782,6 +773,86 @@
             "model": "Habitat",
             "sources": [
                 "2025_11_02_000003_create_habitats_table.php"
+            ]
+        },
+        {
+            "name": "legal_notices",
+            "columns": {
+                "city": {
+                    "name": "city",
+                    "type": "string",
+                    "nullable": false,
+                    "default": null,
+                    "references": null
+                },
+                "created_at": {
+                    "name": "created_at",
+                    "type": "timestamp",
+                    "nullable": true,
+                    "default": null,
+                    "references": null
+                },
+                "email": {
+                    "name": "email",
+                    "type": "string",
+                    "nullable": false,
+                    "default": null,
+                    "references": null
+                },
+                "id": {
+                    "name": "id",
+                    "type": "bigint",
+                    "nullable": false,
+                    "default": null,
+                    "references": null
+                },
+                "phone": {
+                    "name": "phone",
+                    "type": "string(100)",
+                    "nullable": true,
+                    "default": null,
+                    "references": null
+                },
+                "postal_code": {
+                    "name": "postal_code",
+                    "type": "string(32)",
+                    "nullable": false,
+                    "default": null,
+                    "references": null
+                },
+                "publisher_name": {
+                    "name": "publisher_name",
+                    "type": "string",
+                    "nullable": false,
+                    "default": null,
+                    "references": null
+                },
+                "street_address": {
+                    "name": "street_address",
+                    "type": "string",
+                    "nullable": false,
+                    "default": null,
+                    "references": null
+                },
+                "supplementary_text": {
+                    "name": "supplementary_text",
+                    "type": "text",
+                    "nullable": true,
+                    "default": null,
+                    "references": null
+                },
+                "updated_at": {
+                    "name": "updated_at",
+                    "type": "timestamp",
+                    "nullable": true,
+                    "default": null,
+                    "references": null
+                }
+            },
+            "indexes": [],
+            "model": "LegalNotice",
+            "sources": [
+                "2026_04_06_100000_create_legal_notices_table.php"
             ]
         },
         {
@@ -2844,6 +2915,22 @@
                     "pivot": []
                 }
             ]
+        },
+        {
+            "class": "LegalNotice",
+            "table": "legal_notices",
+            "file": "app/Models/LegalNotice.php",
+            "fillable": [
+                "publisher_name",
+                "street_address",
+                "postal_code",
+                "city",
+                "email",
+                "phone",
+                "supplementary_text"
+            ],
+            "casts": [],
+            "relations": []
         },
         {
             "class": "LifeForm",

@@ -1,6 +1,6 @@
 # Data Model Relations
 
-- Generated at: 2026-03-28T06:55:55+00:00
+- Generated at: 2026-04-06T16:42:36+00:00
 - Source: Eloquent relation methods in `app/Models`
 
 ## `ChangelogEntry`
@@ -85,6 +85,16 @@
 | `children` | `hasMany` | `Habitat` | `fk=parent_id` |
 | `species` | `belongsToMany` | `Species` | `table=species_habitat` |
 | `plants` | `belongsToMany` | `Plant` | `table=plant_habitat` |
+
+## `LegalNotice`
+
+- Table: `legal_notices`
+- File: `app/Models/LegalNotice.php`
+- Fillable: `publisher_name`, `street_address`, `postal_code`, `city`, `email`, `phone`, `supplementary_text`
+
+| Method | Relation | Target | Details |
+| --- | --- | --- | --- |
+| _(none detected)_ |  |  |  |
 
 ## `LifeForm`
 
